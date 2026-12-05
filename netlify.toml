@@ -1,0 +1,40 @@
+# Static site: no build step, Netlify serves these files from its global CDN.
+[build]
+  publish = "."
+
+# ---------- Security headers for every page ----------
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Only load scripts/styles/fonts/images from this site (+ Google Fonts). Blocks injected scripts (XSS).
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+    # Force HTTPS for 2 years (Netlify serves HTTPS by default)
+    Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"
+    # Stop other sites from framing this one (clickjacking)
+    X-Frame-Options = "DENY"
+    # Stop browsers guessing file types
+    X-Content-Type-Options = "nosniff"
+    # Send only the domain when users click outbound links
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    # Turn off browser features this site never uses
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), bluetooth=(), interest-cohort=()"
+    Cross-Origin-Opener-Policy = "same-origin"
+
+# ---------- Caching ----------
+# HTML: always revalidate so updates appear immediately
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# CSS, JS, images: cache for a week at the browser, revalidated by Netlify's CDN on deploy
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# Don't let search engines index the thank-you page
+[[headers]]
+  for = "/thanks.html"
+  [headers.values]
+    X-Robots-Tag = "noindex"
