@@ -25,7 +25,7 @@ with no framework, no build step and no database.
 4. In **Site configuration → Forms**, enable form detection so the contact form works.
    Set a notification email under **Forms → Form notifications**.
 
-If you deploy to a different address than `jagadeeshdetails.netlify.app`, update that address in
+If you deploy to a different address than `sjagadeesh-portfolio.netlify.app`, update that address in
 `index.html` (canonical and og tags), `robots.txt` and `sitemap.xml`.
 
 ---

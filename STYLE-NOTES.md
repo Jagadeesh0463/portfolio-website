@@ -1,4 +1,4 @@
-# Design reference (style only, no content) – from jagadeeshdetails.netlify.app
+# Design reference (style only, no content) – from the old site jagadeeshdetails.netlify.app
 
 - Theme: dark. Body background #0f172a with vertical gradient #020617 -> #0f172a (42%) -> #020617
 - Font: Inter (sans-serif). h1 72px / 600 / letter-spacing -1.44px; h2 48px / 600 / -0.96px; h3 20px / 600

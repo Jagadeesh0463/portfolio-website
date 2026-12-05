@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /thanks.html
 
-Sitemap: https://jagadeeshdetails.netlify.app/sitemap.xml
+Sitemap: https://sjagadeesh-portfolio.netlify.app/sitemap.xml
