@@ -27,6 +27,34 @@
     });
   }
 
+  // Theme switch: Auto (follow device) -> Light -> Dark -> Auto
+  var root = document.documentElement;
+  var themeBtn = document.querySelector(".theme-toggle");
+  var LABELS = { auto: "Auto", light: "Light", dark: "Dark" };
+  var DESCR = { auto: "follows your device", light: "light", dark: "dark" };
+  function currentMode() {
+    var t = root.getAttribute("data-theme");
+    return t === "light" || t === "dark" ? t : "auto";
+  }
+  function applyMode(mode) {
+    if (mode === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", mode);
+    try {
+      if (mode === "auto") localStorage.removeItem("theme"); else localStorage.setItem("theme", mode);
+    } catch (e) { /* storage blocked: choice lasts for this visit only */ }
+    if (themeBtn) {
+      themeBtn.setAttribute("data-mode", mode);
+      themeBtn.querySelector(".label").textContent = LABELS[mode];
+      themeBtn.setAttribute("aria-label", "Theme: " + DESCR[mode] + ". Click to change.");
+    }
+  }
+  if (themeBtn) {
+    applyMode(currentMode());
+    themeBtn.addEventListener("click", function () {
+      var next = { auto: "light", light: "dark", dark: "auto" }[currentMode()];
+      applyMode(next);
+    });
+  }
+
   // Typing effect (text set with textContent only, never innerHTML)
   var el = document.querySelector(".typing-text");
   if (el && !reduceMotion) {

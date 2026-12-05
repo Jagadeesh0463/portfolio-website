@@ -9,7 +9,8 @@ with no framework, no build step and no database.
 |---|---|
 | `index.html` | The whole site (Home, About, Experience, Skills, Projects, Contact) |
 | `assets/css/styles.css` | All styling (dark navy theme, Inter font, cyan accent) |
-| `assets/js/main.js` | Mobile menu, typing effect, scroll animations (no libraries) |
+| `assets/js/main.js` | Mobile menu, theme switch, typing effect, scroll animations (no libraries) |
+| `assets/js/theme-init.js` | Applies the saved light/dark choice before the page draws |
 | `assets/img/` | Hero graphic, favicon, social-preview image |
 | `assets/S-Jagadeesh-Resume.pdf` | Downloadable resume |
 | `thanks.html` | Page shown after the contact form is sent |
@@ -79,7 +80,7 @@ https://observatory.mozilla.org.
 - Tiny page: no frameworks, one CSS file, one small JS file, SVG graphics.
 - Fonts load with `display=swap`, so text shows immediately.
 - Caching: HTML always fresh; CSS/JS/images cached for a week. When you change CSS or JS,
-  bump `?v=1` to `?v=2` in the HTML so visitors get the new version.
+  bump the `?v=2` number (to `?v=3` and so on) in the HTML so visitors get the new version.
 - Check with Google PageSpeed Insights: https://pagespeed.web.dev
 
 ### 6. SEO and sharing
@@ -88,7 +89,17 @@ https://observatory.mozilla.org.
 - Structured data (schema.org `Person`) so search engines understand who you are.
 - After deploying, submit the sitemap in Google Search Console.
 
-### 7. Accessibility
+### 7. Light and dark theme
+- By default the site **follows the visitor's device setting** (`prefers-color-scheme`). Phones and
+  laptops that switch to dark mode at night therefore get the dark theme automatically, with no
+  guessing based on the clock.
+- The **theme button** in the header cycles **Auto → Light → Dark**. A pinned choice is saved in the
+  browser (`localStorage`); choosing Auto removes it again.
+- `assets/js/theme-init.js` applies a saved choice before the page draws, so there is no flash of the
+  wrong colours. It is a separate file (not inline) so the strict CSP still applies.
+- Both themes use text/background contrast that meets WCAG AA.
+
+### 8. Accessibility
 - Semantic sections and headings, "Skip to content" link, keyboard focus outlines,
   labelled form fields, accessible mobile menu button.
 - Animations are turned off for people who set "reduce motion" on their device.
